@@ -194,6 +194,10 @@ function AdminApp({ session, onLogout }) {
     }
   }
 
+  async function resetStudentPassword(studentId) {
+    await run(`/students/${studentId}/password/reset`, { method: 'POST' });
+  }
+
   return (
     <main className="mx-auto max-w-7xl px-5 py-7">
       <header className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -280,7 +284,10 @@ function AdminApp({ session, onLogout }) {
                   <h3 className="font-bold">{student.student_id} - {student.first_name} {student.last_name}</h3>
                   <p className="text-sm text-slate-600">{student.department} | Year {student.year}</p>
                 </div>
-                <Button onClick={() => run(`/students/${student.student_id}/loans`)} variant="secondary">Loans</Button>
+                <div className="grid gap-2 sm:flex">
+                  <Button onClick={() => run(`/students/${student.student_id}/loans`)} variant="secondary">Loans</Button>
+                  <Button onClick={() => resetStudentPassword(student.student_id)} variant="secondary">New Password</Button>
+                </div>
               </article>
             ))}
           </div>

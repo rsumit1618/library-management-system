@@ -168,3 +168,8 @@ Seed data includes:
 - Keep migrations versioned.
 - Require CI before merging to `main`.
 - Add real observability in deployment: logs, metrics, tracing, and alerting.
+
+## More Docs
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Release Process](docs/RELEASE_PROCESS.md)

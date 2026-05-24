@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { randomInt } from 'node:crypto';
 import { env } from '../../config/env.js';
 import { query, transaction } from '../../db/postgres.js';
 import { HttpError, NotFoundError } from '../../shared/httpErrors.js';
@@ -20,6 +21,14 @@ function signUser(user) {
 
 function studentIdFromName(count, firstName) {
   return `STU-2026-${String(count + 1).padStart(3, '0')}-${firstName.slice(0, 3).toUpperCase()}`;
+}
+
+function generateTemporaryPassword() {
+  const words = ['Library', 'Shelf', 'Reader', 'Campus', 'Pages', 'Study', 'Novel', 'Index'];
+  const first = words[randomInt(words.length)];
+  const second = words[randomInt(words.length)];
+  const digits = String(randomInt(1000, 9999));
+  return `${first}-${second}-${digits}`;
 }
 
 export async function login({ identifier, password }) {
@@ -144,6 +153,29 @@ export async function getStudent(studentId) {
   }
 
   return result.rows[0];
+}
+
+export async function resetStudentPassword(studentId) {
+  const temporaryPassword = generateTemporaryPassword();
+  const passwordHash = await bcrypt.hash(temporaryPassword, 12);
+  const result = await query(
+    `UPDATE users
+     SET password_hash = $1
+     WHERE student_id = $2 AND role = 'STUDENT'
+     RETURNING student_id, email, display_name`,
+    [passwordHash, studentId]
+  );
+
+  if (!result.rows[0]) {
+    throw new NotFoundError('Student login not found');
+  }
+
+  return {
+    studentId: result.rows[0].student_id,
+    name: result.rows[0].display_name,
+    email: result.rows[0].email,
+    temporaryPassword
+  };
 }
 
 export async function listCategories() {

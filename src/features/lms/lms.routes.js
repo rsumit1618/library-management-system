@@ -17,6 +17,7 @@ import {
   login,
   notReturnedForMonths,
   overdueLoans,
+  resetStudentPassword,
   returnBook,
   studentLoans,
   studentsWithBooks,
@@ -62,6 +63,10 @@ lmsRouter.get('/students/:studentId', authenticate, requireRole('ADMIN'), async 
 
 lmsRouter.get('/students/:studentId/loans', authenticate, requireRole('ADMIN'), async (req, res) => {
   res.json({ data: await studentLoans(req.params.studentId) });
+});
+
+lmsRouter.post('/students/:studentId/password/reset', authenticate, requireRole('ADMIN'), async (req, res) => {
+  res.json({ data: await resetStudentPassword(req.params.studentId) });
 });
 
 lmsRouter.get('/me/loans', authenticate, requireRole('STUDENT'), async (req, res) => {
