@@ -23,6 +23,22 @@ npm test
 npm run build
 ```
 
+Recommended backend architecture:
+
+```text
+route -> controller -> service -> repository -> database
+```
+
+In this project:
+
+```text
+src/features/lms/lms.routes.js
+src/features/lms/lms.controller.js
+src/features/lms/lms.service.js
+src/features/lms/lms.repository.js
+src/features/lms/lms.schema.js
+```
+
 ## 2. Secure Files
 
 Never commit secrets.

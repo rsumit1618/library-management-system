@@ -11,6 +11,24 @@ Production-style Node.js, Express, React, Tailwind, and PostgreSQL library manag
 - Helmet security headers, CORS, rate limiting, validation, structured logging
 - Docker Compose for API + Postgres
 
+## Architecture
+
+The backend follows a production-style flow:
+
+```text
+route -> controller -> service -> repository -> PostgreSQL
+```
+
+For the LMS feature:
+
+```text
+src/features/lms/lms.routes.js
+src/features/lms/lms.controller.js
+src/features/lms/lms.service.js
+src/features/lms/lms.repository.js
+src/features/lms/lms.schema.js
+```
+
 ## Credentials
 
 Seeded admin:
