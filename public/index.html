@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>API Test Console</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="toolbar">
+        <div>
+          <p class="eyebrow">Node Express JSON API</p>
+          <h1>API Test Console</h1>
+        </div>
+        <button id="refreshBtn" type="button">Refresh</button>
+      </section>
+
+      <section class="grid">
+        <form id="itemForm" class="panel">
+          <h2>Create item</h2>
+          <label>
+            Name
+            <input id="nameInput" name="name" minlength="2" maxlength="120" required placeholder="Item name">
+          </label>
+          <label>
+            Description
+            <textarea id="descriptionInput" name="description" maxlength="500" rows="5" placeholder="Short description"></textarea>
+          </label>
+          <label>
+            Status
+            <select id="statusInput" name="status">
+              <option value="active">active</option>
+              <option value="archived">archived</option>
+            </select>
+          </label>
+          <button type="submit">Create</button>
+        </form>
+
+        <section class="panel">
+          <h2>Response</h2>
+          <pre id="responseOutput">{}</pre>
+        </section>
+      </section>
+
+      <section class="panel list-panel">
+        <h2>Items</h2>
+        <div id="itemsList" class="items"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

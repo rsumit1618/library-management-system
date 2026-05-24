@@ -1,0 +1,27 @@
+services:
+  api:
+    build: .
+    container_name: node-express-json-api
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      APP_NAME: node-express-docker-json-api
+      API_PREFIX: /api/v1
+      CORS_ORIGIN: http://localhost:3000
+      JSON_DB_PATH: /app/data/db.json
+      RATE_LIMIT_WINDOW_MS: 60000
+      RATE_LIMIT_MAX: 120
+    ports:
+      - "3000:3000"
+    volumes:
+      - json_api_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  json_api_data:
