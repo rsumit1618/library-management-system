@@ -3,49 +3,124 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>API Test Console</title>
+    <title>Library API Console</title>
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
     <main class="shell">
       <section class="toolbar">
         <div>
-          <p class="eyebrow">Node Express JSON API</p>
-          <h1>API Test Console</h1>
+          <p class="eyebrow">Production API Test Console</p>
+          <h1>Library Management System</h1>
         </div>
-        <button id="refreshBtn" type="button">Refresh</button>
+        <div class="toolbar-actions">
+          <button id="refreshBtn" type="button">Refresh</button>
+          <button id="resetBtn" class="danger" type="button">Reset All Work</button>
+        </div>
       </section>
 
+      <section id="stats" class="stats"></section>
+
       <section class="grid">
-        <form id="itemForm" class="panel">
-          <h2>Create item</h2>
+        <form id="queryForm" class="panel">
+          <h2>Run Book Query</h2>
           <label>
-            Name
-            <input id="nameInput" name="name" minlength="2" maxlength="120" required placeholder="Item name">
+            Search
+            <input name="search" placeholder="title, ISBN, author, category">
           </label>
           <label>
-            Description
-            <textarea id="descriptionInput" name="description" maxlength="500" rows="5" placeholder="Short description"></textarea>
+            Category
+            <select name="category">
+              <option value="">All categories</option>
+              <option>API Design</option>
+              <option>Backend Development</option>
+              <option>Computer Science</option>
+              <option>Database</option>
+              <option>DevOps</option>
+              <option>Distributed Systems</option>
+              <option>Production Engineering</option>
+              <option>Programming</option>
+              <option>Software Architecture</option>
+              <option>Software Engineering</option>
+            </select>
           </label>
           <label>
             Status
-            <select id="statusInput" name="status">
-              <option value="active">active</option>
-              <option value="archived">archived</option>
+            <select name="status">
+              <option value="">Any status</option>
+              <option value="available">available</option>
+              <option value="checked_out">checked_out</option>
+              <option value="maintenance">maintenance</option>
+              <option value="lost">lost</option>
             </select>
           </label>
-          <button type="submit">Create</button>
+          <label>
+            Branch
+            <select name="branchId">
+              <option value="">All branches</option>
+              <option value="br-central">Central Library</option>
+              <option value="br-north">North Campus Library</option>
+              <option value="br-west">West Research Library</option>
+            </select>
+          </label>
+          <button type="submit">Run Query</button>
+        </form>
+
+        <form id="memberForm" class="panel">
+          <h2>Create Member</h2>
+          <label>
+            Name
+            <input name="name" minlength="2" required placeholder="Member name">
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" required placeholder="member@example.com">
+          </label>
+          <label>
+            Tier
+            <select name="membershipTier">
+              <option value="standard">standard</option>
+              <option value="premium">premium</option>
+              <option value="student">student</option>
+              <option value="senior">senior</option>
+            </select>
+          </label>
+          <button type="submit">Create Member</button>
+        </form>
+
+        <form id="loanForm" class="panel">
+          <h2>Issue Loan</h2>
+          <label>
+            Book ID
+            <input name="bookId" required placeholder="book-1001">
+          </label>
+          <label>
+            Member ID
+            <input name="memberId" required placeholder="mem-2001">
+          </label>
+          <label>
+            Due Date
+            <input name="dueDate" type="date" required>
+          </label>
+          <button type="submit">Issue Book</button>
         </form>
 
         <section class="panel">
-          <h2>Response</h2>
+          <h2>API Response</h2>
           <pre id="responseOutput">{}</pre>
         </section>
       </section>
 
-      <section class="panel list-panel">
-        <h2>Items</h2>
-        <div id="itemsList" class="items"></div>
+      <section class="content-grid">
+        <section class="panel">
+          <h2>Books</h2>
+          <div id="booksList" class="records"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Open Loans</h2>
+          <div id="loansList" class="records"></div>
+        </section>
       </section>
     </main>
 

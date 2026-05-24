@@ -9,7 +9,8 @@ const envSchema = z.object({
   APP_NAME: z.string().min(1).default('node-express-docker-json-api'),
   API_PREFIX: z.string().startsWith('/').default('/api/v1'),
   CORS_ORIGIN: z.string().default('*'),
-  JSON_DB_PATH: z.string().min(1).default('./data/db.json'),
+  JSON_DB_PATH: z.string().min(1).default('./data/library-working.json'),
+  MASTER_JSON_DB_PATH: z.string().min(1).default('./data/library-master.json'),
   RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive().default(60000),
   RATE_LIMIT_MAX: z.coerce.number().int().positive().default(120)
 });

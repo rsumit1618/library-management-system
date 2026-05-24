@@ -1,0 +1,443 @@
+{
+  "metadata": {
+    "dataset": "library-management-system",
+    "version": "2026.05.24",
+    "description": "Master seed data for a production-style library API. This file should not be changed during normal app usage.",
+    "lastResetAt": "2026-05-24T00:00:00.000Z"
+  },
+  "items": [],
+  "branches": [
+    {
+      "id": "br-central",
+      "name": "Central Library",
+      "city": "Bengaluru",
+      "address": "MG Road, Bengaluru",
+      "phone": "+91-80-4000-1000"
+    },
+    {
+      "id": "br-north",
+      "name": "North Campus Library",
+      "city": "Delhi",
+      "address": "Civil Lines, Delhi",
+      "phone": "+91-11-4000-2000"
+    },
+    {
+      "id": "br-west",
+      "name": "West Research Library",
+      "city": "Mumbai",
+      "address": "Bandra West, Mumbai",
+      "phone": "+91-22-4000-3000"
+    }
+  ],
+  "books": [
+    {
+      "id": "book-1001",
+      "isbn": "9780132350884",
+      "title": "Clean Code",
+      "authors": ["Robert C. Martin"],
+      "category": "Software Engineering",
+      "publisher": "Prentice Hall",
+      "publishedYear": 2008,
+      "branchId": "br-central",
+      "shelf": "SE-A1",
+      "copies": 4,
+      "status": "available",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1002",
+      "isbn": "9780201633610",
+      "title": "Design Patterns",
+      "authors": ["Erich Gamma", "Richard Helm", "Ralph Johnson", "John Vlissides"],
+      "category": "Software Engineering",
+      "publisher": "Addison-Wesley",
+      "publishedYear": 1994,
+      "branchId": "br-central",
+      "shelf": "SE-A2",
+      "copies": 3,
+      "status": "checked_out",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1003",
+      "isbn": "9781491950296",
+      "title": "Designing Data-Intensive Applications",
+      "authors": ["Martin Kleppmann"],
+      "category": "Distributed Systems",
+      "publisher": "O'Reilly Media",
+      "publishedYear": 2017,
+      "branchId": "br-west",
+      "shelf": "DS-B1",
+      "copies": 5,
+      "status": "available",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1004",
+      "isbn": "9780131103627",
+      "title": "The C Programming Language",
+      "authors": ["Brian W. Kernighan", "Dennis M. Ritchie"],
+      "category": "Programming",
+      "publisher": "Prentice Hall",
+      "publishedYear": 1988,
+      "branchId": "br-north",
+      "shelf": "PG-C1",
+      "copies": 2,
+      "status": "available",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1005",
+      "isbn": "9780596007126",
+      "title": "Head First Design Patterns",
+      "authors": ["Eric Freeman", "Elisabeth Robson", "Bert Bates", "Kathy Sierra"],
+      "category": "Software Engineering",
+      "publisher": "O'Reilly Media",
+      "publishedYear": 2004,
+      "branchId": "br-central",
+      "shelf": "SE-A3",
+      "copies": 3,
+      "status": "available",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1006",
+      "isbn": "9780134685991",
+      "title": "Effective Java",
+      "authors": ["Joshua Bloch"],
+      "category": "Programming",
+      "publisher": "Addison-Wesley",
+      "publishedYear": 2018,
+      "branchId": "br-north",
+      "shelf": "PG-J1",
+      "copies": 4,
+      "status": "available",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1007",
+      "isbn": "9781617294136",
+      "title": "Node.js Design Patterns",
+      "authors": ["Mario Casciaro", "Luciano Mammino"],
+      "category": "Backend Development",
+      "publisher": "Manning",
+      "publishedYear": 2020,
+      "branchId": "br-central",
+      "shelf": "BD-N1",
+      "copies": 6,
+      "status": "available",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1008",
+      "isbn": "9780134494166",
+      "title": "Clean Architecture",
+      "authors": ["Robert C. Martin"],
+      "category": "Software Architecture",
+      "publisher": "Prentice Hall",
+      "publishedYear": 2017,
+      "branchId": "br-west",
+      "shelf": "SA-D1",
+      "copies": 3,
+      "status": "checked_out",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1009",
+      "isbn": "9781449373320",
+      "title": "Designing Evolvable Web APIs with ASP.NET",
+      "authors": ["Glenn Block", "Pablo Cibraro", "Pedro Felix", "Howard Dierking", "Darrel Miller"],
+      "category": "API Design",
+      "publisher": "O'Reilly Media",
+      "publishedYear": 2014,
+      "branchId": "br-west",
+      "shelf": "API-E1",
+      "copies": 2,
+      "status": "maintenance",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1010",
+      "isbn": "9781492052203",
+      "title": "Database Internals",
+      "authors": ["Alex Petrov"],
+      "category": "Database",
+      "publisher": "O'Reilly Media",
+      "publishedYear": 2019,
+      "branchId": "br-west",
+      "shelf": "DB-F1",
+      "copies": 5,
+      "status": "available",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1011",
+      "isbn": "9780134757599",
+      "title": "Refactoring",
+      "authors": ["Martin Fowler"],
+      "category": "Software Engineering",
+      "publisher": "Addison-Wesley",
+      "publishedYear": 2018,
+      "branchId": "br-central",
+      "shelf": "SE-A4",
+      "copies": 4,
+      "status": "available",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1012",
+      "isbn": "9780262033848",
+      "title": "Introduction to Algorithms",
+      "authors": ["Thomas H. Cormen", "Charles E. Leiserson", "Ronald L. Rivest", "Clifford Stein"],
+      "category": "Computer Science",
+      "publisher": "MIT Press",
+      "publishedYear": 2009,
+      "branchId": "br-north",
+      "shelf": "CS-G1",
+      "copies": 7,
+      "status": "available",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1013",
+      "isbn": "9780135957059",
+      "title": "The Pragmatic Programmer",
+      "authors": ["David Thomas", "Andrew Hunt"],
+      "category": "Programming",
+      "publisher": "Addison-Wesley",
+      "publishedYear": 2019,
+      "branchId": "br-central",
+      "shelf": "PG-P1",
+      "copies": 5,
+      "status": "available",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1014",
+      "isbn": "9781098113161",
+      "title": "Learning Domain-Driven Design",
+      "authors": ["Vlad Khononov"],
+      "category": "Software Architecture",
+      "publisher": "O'Reilly Media",
+      "publishedYear": 2021,
+      "branchId": "br-west",
+      "shelf": "SA-D2",
+      "copies": 3,
+      "status": "available",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1015",
+      "isbn": "9781492043454",
+      "title": "Monolith to Microservices",
+      "authors": ["Sam Newman"],
+      "category": "Distributed Systems",
+      "publisher": "O'Reilly Media",
+      "publishedYear": 2019,
+      "branchId": "br-north",
+      "shelf": "DS-B2",
+      "copies": 3,
+      "status": "available",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1016",
+      "isbn": "9780321127426",
+      "title": "Patterns of Enterprise Application Architecture",
+      "authors": ["Martin Fowler"],
+      "category": "Software Architecture",
+      "publisher": "Addison-Wesley",
+      "publishedYear": 2002,
+      "branchId": "br-central",
+      "shelf": "SA-D3",
+      "copies": 2,
+      "status": "checked_out",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1017",
+      "isbn": "9781492078005",
+      "title": "Kubernetes: Up and Running",
+      "authors": ["Brendan Burns", "Joe Beda", "Kelsey Hightower", "Lachlan Evenson"],
+      "category": "DevOps",
+      "publisher": "O'Reilly Media",
+      "publishedYear": 2022,
+      "branchId": "br-west",
+      "shelf": "DO-K1",
+      "copies": 6,
+      "status": "available",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1018",
+      "isbn": "9781617294433",
+      "title": "Docker in Action",
+      "authors": ["Jeff Nickoloff", "Stephen Kuenzli"],
+      "category": "DevOps",
+      "publisher": "Manning",
+      "publishedYear": 2019,
+      "branchId": "br-north",
+      "shelf": "DO-D1",
+      "copies": 4,
+      "status": "available",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1019",
+      "isbn": "9781491904244",
+      "title": "You Don't Know JS: Scope and Closures",
+      "authors": ["Kyle Simpson"],
+      "category": "Programming",
+      "publisher": "O'Reilly Media",
+      "publishedYear": 2014,
+      "branchId": "br-central",
+      "shelf": "PG-JS1",
+      "copies": 4,
+      "status": "available",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    },
+    {
+      "id": "book-1020",
+      "isbn": "9780132350885",
+      "title": "Release It!",
+      "authors": ["Michael T. Nygard"],
+      "category": "Production Engineering",
+      "publisher": "Pragmatic Bookshelf",
+      "publishedYear": 2018,
+      "branchId": "br-west",
+      "shelf": "PE-R1",
+      "copies": 3,
+      "status": "available",
+      "updatedAt": "2026-05-24T00:00:00.000Z"
+    }
+  ],
+  "members": [
+    {
+      "id": "mem-2001",
+      "name": "Aarav Mehta",
+      "email": "aarav.mehta@example.com",
+      "membershipTier": "premium",
+      "status": "active",
+      "joinedAt": "2024-04-10T09:30:00.000Z"
+    },
+    {
+      "id": "mem-2002",
+      "name": "Ananya Rao",
+      "email": "ananya.rao@example.com",
+      "membershipTier": "student",
+      "status": "active",
+      "joinedAt": "2024-06-12T10:00:00.000Z"
+    },
+    {
+      "id": "mem-2003",
+      "name": "Kabir Khan",
+      "email": "kabir.khan@example.com",
+      "membershipTier": "standard",
+      "status": "active",
+      "joinedAt": "2024-08-01T11:15:00.000Z"
+    },
+    {
+      "id": "mem-2004",
+      "name": "Meera Iyer",
+      "email": "meera.iyer@example.com",
+      "membershipTier": "senior",
+      "status": "active",
+      "joinedAt": "2024-09-21T12:45:00.000Z"
+    },
+    {
+      "id": "mem-2005",
+      "name": "Rohan Kapoor",
+      "email": "rohan.kapoor@example.com",
+      "membershipTier": "premium",
+      "status": "active",
+      "joinedAt": "2024-11-05T14:20:00.000Z"
+    },
+    {
+      "id": "mem-2006",
+      "name": "Sara Thomas",
+      "email": "sara.thomas@example.com",
+      "membershipTier": "standard",
+      "status": "active",
+      "joinedAt": "2025-01-18T08:25:00.000Z"
+    },
+    {
+      "id": "mem-2007",
+      "name": "Vihaan Nair",
+      "email": "vihaan.nair@example.com",
+      "membershipTier": "student",
+      "status": "active",
+      "joinedAt": "2025-03-07T15:00:00.000Z"
+    },
+    {
+      "id": "mem-2008",
+      "name": "Zoya Fernandes",
+      "email": "zoya.fernandes@example.com",
+      "membershipTier": "standard",
+      "status": "active",
+      "joinedAt": "2025-05-22T09:05:00.000Z"
+    }
+  ],
+  "loans": [
+    {
+      "id": "loan-3001",
+      "bookId": "book-1002",
+      "memberId": "mem-2001",
+      "issuedAt": "2026-05-01T10:00:00.000Z",
+      "dueDate": "2026-05-31",
+      "returnedAt": null,
+      "status": "open"
+    },
+    {
+      "id": "loan-3002",
+      "bookId": "book-1008",
+      "memberId": "mem-2005",
+      "issuedAt": "2026-05-04T10:00:00.000Z",
+      "dueDate": "2026-06-03",
+      "returnedAt": null,
+      "status": "open"
+    },
+    {
+      "id": "loan-3003",
+      "bookId": "book-1016",
+      "memberId": "mem-2002",
+      "issuedAt": "2026-05-06T10:00:00.000Z",
+      "dueDate": "2026-06-05",
+      "returnedAt": null,
+      "status": "open"
+    }
+  ],
+  "staff": [
+    {
+      "id": "staff-4001",
+      "name": "Priya Shah",
+      "role": "Head Librarian",
+      "branchId": "br-central"
+    },
+    {
+      "id": "staff-4002",
+      "name": "Arjun Bose",
+      "role": "Circulation Manager",
+      "branchId": "br-north"
+    },
+    {
+      "id": "staff-4003",
+      "name": "Nisha Menon",
+      "role": "Archivist",
+      "branchId": "br-west"
+    },
+    {
+      "id": "staff-4004",
+      "name": "Dev Patel",
+      "role": "Systems Administrator",
+      "branchId": "br-central"
+    }
+  ],
+  "auditLog": [
+    {
+      "id": "audit-5001",
+      "type": "dataset.seeded",
+      "message": "Library master dataset seeded",
+      "createdAt": "2026-05-24T00:00:00.000Z"
+    }
+  ]
+}
