@@ -52,6 +52,22 @@ Open:
 http://localhost:3000
 ```
 
+Health check:
+
+```text
+http://localhost:3000/health
+```
+
+PostgreSQL for pgAdmin:
+
+```text
+Host: localhost
+Port: 5433
+Database: library_management
+Username: lms_user
+Password: lms_password
+```
+
 ## Docker
 
 ```bash
@@ -67,7 +83,7 @@ docker compose run --rm api npm run db:setup
 ## Important Environment Variables
 
 ```text
-DATABASE_URL=postgres://lms_user:lms_password@localhost:5432/library_management
+DATABASE_URL=postgres://lms_user:lms_password@postgres:5432/library_management
 JWT_SECRET=change-this-to-a-long-random-production-secret
 ADMIN_EMAIL=admin@library.local
 ADMIN_PASSWORD=Admin@12345
@@ -75,6 +91,14 @@ STUDENT_DEFAULT_PASSWORD=Student@123
 ```
 
 Use a long random `JWT_SECRET` in production.
+
+When running Node directly from Windows instead of Docker, use:
+
+```text
+DATABASE_URL=postgres://lms_user:lms_password@localhost:5433/library_management
+```
+
+Do not commit `.env`, database dumps, private keys, backups, or local upload files. See [Production Setup](docs/PRODUCTION_SETUP.md).
 
 ## API Inventory
 
@@ -173,3 +197,4 @@ Seed data includes:
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Release Process](docs/RELEASE_PROCESS.md)
+- [Production Setup](docs/PRODUCTION_SETUP.md)
