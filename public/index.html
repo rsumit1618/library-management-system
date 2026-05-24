@@ -1,129 +1,17 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="same-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Secure React console for testing the Library Management API.">
     <title>Library API Console</title>
-    <link rel="stylesheet" href="/styles.css">
+    <script type="module" crossorigin src="/assets/index-BU2mUp-E.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BjsUAeOk.css">
   </head>
   <body>
-    <main class="shell">
-      <section class="toolbar">
-        <div>
-          <p class="eyebrow">Production API Test Console</p>
-          <h1>Library Management System</h1>
-        </div>
-        <div class="toolbar-actions">
-          <button id="refreshBtn" type="button">Refresh</button>
-          <button id="resetBtn" class="danger" type="button">Reset All Work</button>
-        </div>
-      </section>
-
-      <section id="stats" class="stats"></section>
-
-      <section class="grid">
-        <form id="queryForm" class="panel">
-          <h2>Run Book Query</h2>
-          <label>
-            Search
-            <input name="search" placeholder="title, ISBN, author, category">
-          </label>
-          <label>
-            Category
-            <select name="category">
-              <option value="">All categories</option>
-              <option>API Design</option>
-              <option>Backend Development</option>
-              <option>Computer Science</option>
-              <option>Database</option>
-              <option>DevOps</option>
-              <option>Distributed Systems</option>
-              <option>Production Engineering</option>
-              <option>Programming</option>
-              <option>Software Architecture</option>
-              <option>Software Engineering</option>
-            </select>
-          </label>
-          <label>
-            Status
-            <select name="status">
-              <option value="">Any status</option>
-              <option value="available">available</option>
-              <option value="checked_out">checked_out</option>
-              <option value="maintenance">maintenance</option>
-              <option value="lost">lost</option>
-            </select>
-          </label>
-          <label>
-            Branch
-            <select name="branchId">
-              <option value="">All branches</option>
-              <option value="br-central">Central Library</option>
-              <option value="br-north">North Campus Library</option>
-              <option value="br-west">West Research Library</option>
-            </select>
-          </label>
-          <button type="submit">Run Query</button>
-        </form>
-
-        <form id="memberForm" class="panel">
-          <h2>Create Member</h2>
-          <label>
-            Name
-            <input name="name" minlength="2" required placeholder="Member name">
-          </label>
-          <label>
-            Email
-            <input name="email" type="email" required placeholder="member@example.com">
-          </label>
-          <label>
-            Tier
-            <select name="membershipTier">
-              <option value="standard">standard</option>
-              <option value="premium">premium</option>
-              <option value="student">student</option>
-              <option value="senior">senior</option>
-            </select>
-          </label>
-          <button type="submit">Create Member</button>
-        </form>
-
-        <form id="loanForm" class="panel">
-          <h2>Issue Loan</h2>
-          <label>
-            Book ID
-            <input name="bookId" required placeholder="book-1001">
-          </label>
-          <label>
-            Member ID
-            <input name="memberId" required placeholder="mem-2001">
-          </label>
-          <label>
-            Due Date
-            <input name="dueDate" type="date" required>
-          </label>
-          <button type="submit">Issue Book</button>
-        </form>
-
-        <section class="panel">
-          <h2>API Response</h2>
-          <pre id="responseOutput">{}</pre>
-        </section>
-      </section>
-
-      <section class="content-grid">
-        <section class="panel">
-          <h2>Books</h2>
-          <div id="booksList" class="records"></div>
-        </section>
-
-        <section class="panel">
-          <h2>Open Loans</h2>
-          <div id="loansList" class="records"></div>
-        </section>
-      </section>
-    </main>
-
-    <script src="/app.js"></script>
+    <noscript>This application requires JavaScript to run.</noscript>
+    <div id="root"></div>
   </body>
 </html>

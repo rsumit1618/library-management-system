@@ -2,6 +2,9 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
+  {
+    ignores: ['public/assets/**', 'public/.vite/**']
+  },
   js.configs.recommended,
   {
     files: ['src/**/*.js', 'tests/**/*.js'],
@@ -18,13 +21,21 @@ export default [
     }
   },
   {
-    files: ['public/**/*.js'],
+    files: ['public/**/*.js', 'client/**/*.js', 'client/**/*.jsx'],
     languageOptions: {
       ecmaVersion: 'latest',
-      sourceType: 'script',
+      sourceType: 'module',
+      parserOptions: {
+        ecmaFeatures: {
+          jsx: true
+        }
+      },
       globals: {
         ...globals.browser
       }
+    },
+    rules: {
+      'no-unused-vars': 'off'
     }
   }
 ];

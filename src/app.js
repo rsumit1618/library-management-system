@@ -21,12 +21,25 @@ export function createApp() {
 
   app.use(helmet({
     contentSecurityPolicy: {
+      useDefaults: true,
       directives: {
-        ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+        'default-src': ["'self'"],
+        'base-uri': ["'self'"],
+        'connect-src': ["'self'"],
+        'form-action': ["'self'"],
+        'frame-ancestors': ["'none'"],
+        'img-src': ["'self'", 'data:'],
+        'object-src': ["'none'"],
         'script-src': ["'self'"],
-        'connect-src': ["'self'"]
+        'style-src': ["'self'"]
       }
-    }
+    },
+    crossOriginOpenerPolicy: { policy: 'same-origin' },
+    crossOriginResourcePolicy: { policy: 'same-origin' },
+    hsts: env.NODE_ENV === 'production'
+      ? { maxAge: 15552000, includeSubDomains: true }
+      : false,
+    referrerPolicy: { policy: 'same-origin' }
   }));
   app.use(cors({ origin: env.CORS_ORIGIN === '*' ? true : env.CORS_ORIGIN }));
   app.use(compression());
@@ -49,7 +62,16 @@ export function createApp() {
   });
 
   app.use(env.API_PREFIX, apiRouter);
-  app.use(express.static(publicPath));
+  app.use(express.static(publicPath, {
+    setHeaders: (res, assetPath) => {
+      if (assetPath.endsWith('.html')) {
+        res.setHeader('Cache-Control', 'no-store');
+        return;
+      }
+
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    }
+  }));
   app.use(notFoundHandler);
   app.use(errorHandler);
 

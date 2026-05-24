@@ -4,14 +4,23 @@ ENV NODE_ENV=production
 
 FROM base AS deps
 COPY package*.json ./
+RUN npm ci
+
+FROM deps AS build
+COPY client ./client
+COPY public ./public
+RUN npm run build
+
+FROM base AS prod-deps
+COPY package*.json ./
 RUN npm ci --omit=dev
 
 FROM base AS runtime
 RUN addgroup -S nodeapp && adduser -S nodeapp -G nodeapp
-COPY --from=deps /app/node_modules ./node_modules
+COPY --from=prod-deps /app/node_modules ./node_modules
 COPY package*.json ./
 COPY src ./src
-COPY public ./public
+COPY --from=build /app/public ./public
 COPY data ./data
 RUN chown -R nodeapp:nodeapp /app
 USER nodeapp
