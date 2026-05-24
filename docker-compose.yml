@@ -1,13 +1,39 @@
 services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: library-management-postgres
+    environment:
+      POSTGRES_DB: library_management
+      POSTGRES_USER: lms_user
+      POSTGRES_PASSWORD: lms_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lms_user -d library_management"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   api:
     build: .
     container_name: node-express-json-api
+    depends_on:
+      postgres:
+        condition: service_healthy
     environment:
       NODE_ENV: production
       PORT: 3000
       APP_NAME: node-express-docker-json-api
       API_PREFIX: /api/v1
       CORS_ORIGIN: http://localhost:3000
+      DATABASE_URL: postgres://lms_user:lms_password@postgres:5432/library_management
+      JWT_SECRET: change-this-to-a-long-random-production-secret
+      JWT_EXPIRES_IN: 8h
+      ADMIN_EMAIL: admin@library.local
+      ADMIN_PASSWORD: Admin@12345
+      STUDENT_DEFAULT_PASSWORD: Student@123
       JSON_DB_PATH: /app/data/library-working.json
       MASTER_JSON_DB_PATH: /app/data/library-master.json
       RATE_LIMIT_WINDOW_MS: 60000
@@ -26,3 +52,4 @@ services:
 
 volumes:
   json_api_data:
+  postgres_data:

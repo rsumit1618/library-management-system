@@ -1,113 +1,170 @@
-# Node Express Docker JSON API
+# Library Management System
 
-Production-minded Express backend with JSON-file persistence, Docker support, automated tests, and a browser console for testing a library management API.
+Production-style Node.js, Express, React, Tailwind, and PostgreSQL library management project.
 
-## Features
+## Stack
 
-- Express API with `/health` and versioned `/api/v1` routes
-- Master JSON dataset stored in `data/library-master.json`
-- Working JSON database stored in `data/library-working.json`
-- Reset endpoint that copies master JSON back over working JSON
-- Atomic JSON writes to reduce corruption risk
-- Zod request validation
-- Helmet, CORS, compression, rate limiting, request logging
-- Web UI at `/` for querying books, creating members, issuing/returning loans, and resetting work
-- Node test runner plus Supertest
-- Dockerfile, Docker Compose, healthchecks
-- GitHub Actions CI
+- Node.js + Express API
+- PostgreSQL with migrations and seed scripts
+- React + Tailwind web app built with Vite
+- JWT auth with admin and student roles
+- Helmet security headers, CORS, rate limiting, validation, structured logging
+- Docker Compose for API + Postgres
 
-## Quick Start
+## Credentials
+
+Seeded admin:
+
+```text
+admin@library.local
+Admin@12345
+```
+
+Seeded student example:
+
+```text
+STU-2026-001-AAR
+Student@123
+```
+
+Admin-created students get memorable generated IDs like `STU-2026-051-SUM`.
+
+## Local Setup
+
+Install dependencies:
 
 ```bash
-cp .env.example .env
 npm install
-npm run dev
 ```
 
-Open `http://localhost:3000`.
+Create `.env` from `.env.example`, then start PostgreSQL. If Docker is installed:
 
-## API
-
-```http
-GET /health
-GET /api/v1
-GET /api/v1/library
-GET /api/v1/library/stats
-GET /api/v1/library/books?search=clean&status=available
-GET /api/v1/library/members
-POST /api/v1/library/members
-GET /api/v1/library/loans
-POST /api/v1/library/loans
-POST /api/v1/library/loans/:id/return
-POST /api/v1/library/reset
+```bash
+docker compose up -d postgres
+npm run db:setup
+npm run build
+npm start
 ```
 
-Issue loan payload:
+Open:
 
-```json
-{
-  "bookId": "book-1001",
-  "memberId": "mem-2001",
-  "dueDate": "2026-07-01"
-}
+```text
+http://localhost:3000
 ```
-
-Reset behavior:
-
-```http
-POST /api/v1/library/reset
-```
-
-The reset endpoint restores `data/library-working.json` from `data/library-master.json`. After reset, both JSON datasets contain the same library data again.
 
 ## Docker
 
 ```bash
-cp .env.example .env
 docker compose up --build
 ```
 
-The Compose volume `json_api_data` persists the working JSON database between container restarts.
+Then initialize database once:
+
+```bash
+docker compose run --rm api npm run db:setup
+```
+
+## Important Environment Variables
+
+```text
+DATABASE_URL=postgres://lms_user:lms_password@localhost:5432/library_management
+JWT_SECRET=change-this-to-a-long-random-production-secret
+ADMIN_EMAIL=admin@library.local
+ADMIN_PASSWORD=Admin@12345
+STUDENT_DEFAULT_PASSWORD=Student@123
+```
+
+Use a long random `JWT_SECRET` in production.
+
+## API Inventory
+
+Base URL:
+
+```text
+/api/v1/lms
+```
+
+Auth:
+
+```http
+POST /auth/login
+GET /auth/me
+```
+
+Admin dashboard and students:
+
+```http
+GET /admin/dashboard
+GET /students
+POST /students
+GET /students/:studentId
+GET /students/:studentId/loans
+```
+
+Student portal:
+
+```http
+GET /me/loans
+```
+
+Books and categories:
+
+```http
+GET /categories
+GET /books
+POST /books
+GET /books/available
+```
+
+Loans:
+
+```http
+GET /loans
+POST /loans
+POST /loans/:loanId/return
+```
+
+Reports and interview-practice queries:
+
+```http
+GET /reports/students-with-books
+GET /reports/students-without-books
+GET /reports/students-more-than-3-books
+GET /reports/overdue
+GET /reports/not-returned-3-months
+GET /reports/category-stats
+GET /reports/top-borrowed-books
+GET /reports/department-stats
+```
+
+The React UI exposes these as one-click admin query buttons.
+
+## Data Model
+
+Core tables:
+
+- `users`
+- `students`
+- `categories`
+- `books`
+- `loans`
+
+Seed data includes:
+
+- 1 admin
+- 50 students
+- 8 categories
+- 20 books
+- active loans
+- students with more than 3 books
+- loans not returned for more than 3 months
+- overdue examples
 
 ## Production Notes
 
-This service is structured like a live backend, but JSON-file storage is best for internal tools, demos, testing, and deterministic seed-data workflows. For high-concurrency production traffic, replace `src/db/jsonStore.js` with PostgreSQL, MySQL, MongoDB, or another managed database while keeping the route and service boundaries.
-
-Recommended deployment settings:
-
-- Set `NODE_ENV=production`
-- Configure a specific `CORS_ORIGIN`
-- Run behind a reverse proxy or load balancer with TLS
-- Keep `data/library-working.json` on persistent storage
-- Treat `data/library-master.json` as seed data
-- Monitor `/health`
-- Keep CI required before merging to `main`
-
-## Git Repository Workflow
-
-Suggested branch rules:
-
-- `main` is protected and deployable
-- all changes go through pull requests
-- CI must pass before merge
-- use Conventional Commits, for example `feat: add item API`
-
-Useful commands:
-
-```bash
-git init
-git add .
-git commit -m "feat: scaffold production express json api"
-```
-
-## MCP Setup Notes
-
-GitHub MCP is available in this Codex environment for repository and PR workflows, but this local folder does not yet have a GitHub remote. After creating a GitHub repository, add the remote:
-
-```bash
-git remote add origin https://github.com/<owner>/<repo>.git
-git branch -M main
-git push -u origin main
-```
-
-For Docker MCP, install or enable your Docker MCP server in your client and point it at this project. The service is already prepared with `Dockerfile`, `docker-compose.yml`, and healthchecks.
+- Run behind HTTPS.
+- Change all default credentials and secrets.
+- Protect database credentials with a secret manager.
+- Keep migrations versioned.
+- Require CI before merging to `main`.
+- Add real observability in deployment: logs, metrics, tracing, and alerting.

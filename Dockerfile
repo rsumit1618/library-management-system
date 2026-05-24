@@ -20,6 +20,7 @@ RUN addgroup -S nodeapp && adduser -S nodeapp -G nodeapp
 COPY --from=prod-deps /app/node_modules ./node_modules
 COPY package*.json ./
 COPY src ./src
+COPY scripts ./scripts
 COPY --from=build /app/public ./public
 COPY data ./data
 RUN chown -R nodeapp:nodeapp /app
